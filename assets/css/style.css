@@ -1,0 +1,274 @@
+/* --- 1. Reset & Pengaturan Dasar --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #050505; /* Warna background gelap */
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 10; /* Memastikan konten selalu di atas background */
+}
+
+/* --- 2. Navigasi (Menu Atas) --- */
+.glass-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  margin-top: 15px;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px); /* Efek Glassmorphism */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #a855f7; /* Ungu khas */
+}
+
+nav a {
+  color: #cccccc;
+  text-decoration: none;
+  margin-left: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #a855f7;
+}
+
+/* --- 3. Bagian Hero (Teks Selamat Datang) --- */
+.hero {
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-text {
+  z-index: 2;
+}
+
+h1 {
+  font-size: 4rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Efek Teks Gradient */
+.gradient-text {
+  background: linear-gradient(45deg, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text; /* Ini versi standar yang diminta VS Code */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Ini cadangan standar untuk teks transparan */
+}
+
+p {
+  color: #a3a3a3;
+  font-size: 1.2rem;
+  margin-bottom: 35px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Tombol Bercahaya (Glow Button) */
+.btn-glow {
+  display: inline-block;
+  padding: 12px 35px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid #a855f7;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  background: #a855f7;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+}
+
+/* --- 4. Bagian Teknologi/Skills --- */
+.skills-section {
+  text-align: center;
+  padding: 100px 20px;
+  z-index: 2;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skills-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.tech-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 25px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+  margin-bottom: 40px;
+}
+
+.tech-box:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+}
+
+.tech-box span {
+  margin-top: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #e5e5e5;
+  font-size: 16px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px; /* Jarak antara logo PHP dan GitHub */
+  margin-top: 20px;
+  padding: 10px;
+}
+
+.tech-logo {
+  width: 60px;
+  height: auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  opacity: 0.7; /* Sedikit transparan saat diam */
+}
+
+/* Efek saat kursor diarahkan ke logo */
+.tech-logo:hover {
+  transform: scale(1.15); /* Sedikit membesar */
+  opacity: 1; /* Menjadi terang */
+}
+
+.github-logo {
+  filter: invert(1);
+}
+
+.css-blackhole-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: -2; /* Di paling belakang */
+  background-color: #050505;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.css-blackhole {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background-color: #000000;
+  border-radius: 50%;
+  /* Efek Glow Black Hole */
+  box-shadow:
+    0 0 60px 20px rgba(200, 100, 50, 0.4),
+    /* Glow Oranye Antigravitasi */ 0 0 130px 50px rgba(100, 50, 150, 0.25); /* Glow Ungu Luar */
+  z-index: 2;
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+.accretion-disk {
+  position: absolute;
+  width: 700px;
+  height: 250px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 150, 50, 0.08);
+  /* Efek Cakram Akresi */
+  box-shadow:
+    0 0 60px 15px rgba(255, 150, 50, 0.3),
+    /* Glow Oranye Cakram */ inset 0 0 40px 10px rgba(255, 100, 50, 0.3); /* Glow Dalam */
+  transform: rotateX(70deg) rotateZ(0deg);
+  z-index: 1;
+  animation: spinDisk 20s linear infinite;
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  z-index: -1;
+}
+@keyframes pulseGlow {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+/* Animasi Putaran Cakram Akresi */
+@keyframes spinDisk {
+  0% {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+/* Container untuk menyejajarkan kotak teknologi */
+.tech-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px; /* Jarak antar kotak */
+  flex-wrap: wrap; /* Otomatis turun ke bawah kalau di layar HP */
+}
